@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Escolar CRUD - Yoshua</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Portal Escolar CRUD</h1>
+    <p>Sistema de alumnos, materias e inscripciones</p>
+</header>
+
+<main class="container">
+    <section class="card">
+        <h2>Registrar alumno</h2>
+        <form id="formAlumno">
+            <input type="hidden" id="alumnoId">
+            <input type="text" id="nombreAlumno" placeholder="Nombre" required>
+            <input type="text" id="matriculaAlumno" placeholder="Matrícula" required>
+            <input type="text" id="carreraAlumno" placeholder="Carrera" required>
+            <button type="submit">Guardar alumno</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Registrar materia</h2>
+        <form id="formMateria">
+            <input type="hidden" id="materiaId">
+            <input type="text" id="nombreMateria" placeholder="Nombre de la materia" required>
+            <input type="text" id="claveMateria" placeholder="Clave" required>
+            <input type="number" id="creditosMateria" placeholder="Créditos" required>
+            <button type="submit">Guardar materia</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Inscribir alumno a materia</h2>
+        <form id="formInscripcion">
+            <input type="hidden" id="inscripcionId">
+            <select id="selectAlumno" required>
+                <option value="">Selecciona un alumno</option>
+            </select>
+            <select id="selectMateria" required>
+                <option value="">Selecciona una materia</option>
+            </select>
+            <button type="submit">Guardar inscripción</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Lista de alumnos</h2>
+        <div id="listaAlumnos"></div>
+    </section>
+
+    <section class="card">
+        <h2>Lista de materias</h2>
+        <div id="listaMaterias"></div>
+    </section>
+
+    <section class="card">
+        <h2>Inscripciones actuales</h2>
+        <div id="listaInscripciones"></div>
+    </section>
+
+    <section class="card">
+        <h2>Materias por alumno</h2>
+        <select id="alumnoMateriasSelect">
+            <option value="">Selecciona un alumno</option>
+        </select>
+        <button id="btnVerMaterias">Ver materias</button>
+        <div id="materiasAlumno"></div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

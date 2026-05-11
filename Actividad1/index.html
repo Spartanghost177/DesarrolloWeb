@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 1 - Aprendiendo sobre creación de interfaz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#instalacion">Pasos para instalacion</a>
+        <a href="#acerca">Acerca de</a>
+    </nav>
+</header>
+
+<main>
+    <section id="inicio" class="seccion">
+        <h1>Bienvenido</h1>
+        <h2>¿Qué es un Servidor Web?</h2>
+        <p>Un servidor web es un software que se ejecuta en una computadora (llamada servidor) y se encarga de recibir solicitudes de los navegadores web como Chrome, Firefox o Safari. Cuando un usuario escribe una dirección web o hace clic en un enlace, el navegador envía una petición al servidor web. Este procesa la solicitud y devuelve el contenido solicitado, que puede ser una página HTML, una imagen, un archivo CSS, JavaScript, etc.</p>
+
+        <p>Los servidores web trabajan las 24 horas del día, los 7 días de la semana, esperando conexiones de usuarios de todo el mundo. Sin ellos, no podríamos acceder a los sitios web que usamos diariamente como Google, Facebook, YouTube o cualquier página de internet.</p>
+
+        <h2>¿Qué es Apache?</h2>
+        <p>Apache HTTP Server, conocido simplemente como Apache, es el servidor web más utilizado del mundo. Fue creado en 1995 por la Apache Software Foundation y desde entonces ha mantenido su popularidad gracias a que es gratuito, de código abierto (cualquiera puede ver y modificar su código), y muy estable.</p>
+
+        <p>Apache es multiplataforma, lo que significa que puede instalarse en diferentes sistemas operativos como Windows, Linux, macOS y más. Se estima que alrededor del 25-30% de todos los sitios web del mundo funcionan con Apache, incluyendo grandes empresas y proyectos personales.</p>
+
+        <h3>Características principales de Apache:</h3>
+        <p>- Es gratuito y de código abierto</p>
+        <p>- Muy estable y seguro</p>
+        <p>- Altamente configurable mediante archivos .htaccess</p>
+        <p>- Soporta múltiples lenguajes (PHP, Python, Perl)</p>
+        <p>- Puede manejar miles de conexiones simultáneas</p>
+        <p>- Funciona con sistemas de bases de datos como MySQL</p>
+
+        <h2>¿Cómo funciona Apache?</h2>
+        <p>Apache funciona bajo el modelo cliente-servidor. El "cliente" es el navegador del usuario y el "servidor" es la computadora donde está instalado Apache. El proceso es el siguiente:</p>
+
+        <p>1. El usuario escribe una URL en su navegador (ejemplo: www.miweb.com/contacto.html)</p>
+        <p>2. El navegador envía una petición HTTP al servidor donde está Apache</p>
+        <p>3. Apache recibe la petición y busca el archivo solicitado en sus carpetas</p>
+        <p>4. Si encuentra el archivo, lo envía al navegador con un código 200 (éxito)</p>
+        <p>5. Si no encuentra el archivo, envía un mensaje de error con código 404</p>
+        <p>6. El navegador recibe la respuesta y la muestra al usuario</p>
+
+    </section>
+
+    <section id="actividades" class="seccion">
+        <h2>Actividades</h2>
+
+        <table class="tabla-actividades">
+            <thead>
+            <tr>
+                <th>Número</th>
+                <th>Descripción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>1</td>
+                <td>Instalar servidor web apache</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Códigos de respuesta de http</td>
+            </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+    <section id="instalacion" class="seccion">
+        <h2>Pasos para instalacion</h2>
+
+        <h3>En Windows usando XAMPP (recomendado para principiantes):</h3>
+        <p>XAMPP es un paquete que incluye Apache, MySQL, PHP y Perl. Para instalarlo:</p>
+        <p>1. Ve al sitio oficial de Apache Friends y descarga XAMPP</p>
+        <p>2. Ejecuta el instalador como administrador</p>
+        <p>3. Selecciona los componentes (mínimo Apache y phpMyAdmin)</p>
+        <p>4. Elige la carpeta de instalación (por defecto C:\xampp)</p>
+        <p>5. Completa la instalación y abre el Panel de Control de XAMPP</p>
+        <p>6. Haz clic en "Start" junto a Apache</p>
+        <p>7. Abre tu navegador y escribe "http://localhost" para verificar</p>
+
+        <h3>En Linux (Ubuntu/Debian):</h3>
+        <p>Linux es el sistema operativo más común para servidores. Para instalar Apache:</p>
+        <p>sudo apt update</p>
+        <p>sudo apt install apache2 -y</p>
+        <p>sudo systemctl enable apache2</p>
+        <p>sudo systemctl start apache2</p>
+        <p>sudo ufw allow 80/tcp</p>
+        <p>Luego abre "http://localhost" en tu navegador</p>
+
+        <h3>En macOS:</h3>
+        <p>MacOS ya incluye Apache preinstalado. Para activarlo:</p>
+        <p>sudo apachectl start</p>
+        <p>Luego abre "http://localhost" en tu navegador</p>
+
+        <h2>¿Qué son los códigos de estado HTTP?</h2>
+        <p>HTTP (Hypertext Transfer Protocol) es el protocolo que usan los navegadores y servidores para comunicarse. Cuando un servidor web recibe una petición, siempre responde con un código de tres dígitos que indica el resultado de esa petición.</p>
+
+        <p>Estos códigos son estándar en toda la web, lo que significa que sin importar qué servidor o navegador uses, los códigos significan lo mismo. Se dividen en cinco categorías según su primer dígito:</p>
+
+
+    </section>
+
+    <section id="acerca" class="seccion">
+        <h2>IIA</h2>
+        <p>Ante cualquier duda, puede contactar e mi correo electronico</p>
+        <a type="email">yoshumax@gmail.com</a>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

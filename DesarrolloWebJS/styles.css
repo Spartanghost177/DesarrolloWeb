@@ -1,0 +1,295 @@
+/* ═══════════════════════════════════════
+   DASHBOARD EJERCICIOS — styles.css
+   Aesthetic: Dark editorial / futurista
+═══════════════════════════════════════ */
+
+/* ── Variables ── */
+:root {
+    --bg:       #0c0c0e;
+    --bg2:      #111114;
+    --surface:  #18181d;
+    --border:   #2a2a33;
+    --accent:   #a3ff6f;
+    --accent2:  #6ff0a3;
+    --text:     #e8e8f0;
+    --muted:    #7a7a90;
+    --white:    #ffffff;
+
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+
+    --radius:   12px;
+    --radius-lg: 20px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ═══════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════ */
+.dashboard {
+    padding: 60px 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(163, 255, 111, 0.04) 0%, transparent 70%);
+}
+
+.dash-header {
+    text-align: center;
+    margin-bottom: 80px;
+    animation: fadeUp 0.7s ease both;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(163, 255, 111, 0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.dash-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--white);
+}
+
+.dash-header h1 span {
+    color: var(--accent);
+}
+
+/* Grid de ejercicios - AHORA como lista vertical */
+.exercises-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Tarjeta de Ejercicio - ESTILO PROJECT CARD */
+.exercise-card {
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+    border-radius: var(--radius);
+    opacity: 0;
+    transform: translateX(-10px);
+    animation: fadeInRight 0.5s ease forwards;
+}
+
+.exercise-card:nth-child(1) { animation-delay: 0.1s; }
+.exercise-card:nth-child(2) { animation-delay: 0.2s; }
+.exercise-card:nth-child(3) { animation-delay: 0.3s; }
+.exercise-card:nth-child(4) { animation-delay: 0.4s; }
+.exercise-card:nth-child(5) { animation-delay: 0.5s; }
+
+.exercise-card:hover {
+    background: var(--surface);
+}
+
+.exercise-card:hover .project-arrow {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+}
+
+/* Versión destacada */
+.exercise-card.featured {
+    background: rgba(163, 255, 111, 0.04);
+    border: 1px solid rgba(163, 255, 111, 0.2);
+    border-radius: var(--radius);
+    margin: 0.5rem 0;
+}
+
+/* Número */
+.card-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    position: static;
+    opacity: 1;
+}
+
+/* Información */
+.exercise-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+}
+
+.exercise-info p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* Tag */
+.project-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(163, 255, 111, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+/* Flecha */
+.project-arrow {
+    font-size: 1.3rem;
+    color: var(--muted);
+    transition: color var(--transition), transform var(--transition);
+}
+
+/* Botón de Descarga (si aún lo necesitas) */
+.btn-download {
+    background: var(--white);
+    color: var(--bg);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+}
+
+.btn-download:hover {
+    background: var(--accent);
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(163, 255, 111, 0.3);
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 60px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    text-align: center;
+}
+
+.btn-back:hover {
+    color: var(--accent);
+}
+
+.back-container {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+/* ═══════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════ */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 700px) {
+    .exercise-card {
+        grid-template-columns: 40px 1fr auto;
+        gap: 0.8rem;
+    }
+
+    .project-arrow {
+        display: none;
+    }
+
+    .exercises-grid {
+        padding: 0 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard {
+        padding: 40px 0;
+    }
+
+    .dash-header {
+        margin-bottom: 50px;
+    }
+
+    .dash-header h1 {
+        font-size: 2rem;
+    }
+
+    .exercise-card {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 0.5rem;
+        padding: 1rem;
+    }
+
+    .card-num {
+        font-size: 0.65rem;
+    }
+
+    .exercise-info h3 {
+        font-size: 1rem;
+    }
+
+    .project-tag {
+        align-self: flex-start;
+    }
+}
